@@ -1,0 +1,600 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Bangers", "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Marker Felt", cursive, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #000;
+  background-color: #fff;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.22) 1.6px, transparent 2.2px);
+  background-size: 16px 16px;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 14px 36px;
+}
+
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin: 10px 0 26px;
+  font-size: clamp(2.6rem, 11vw, 5.2rem);
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 #000;
+}
+
+.titulo span:nth-child(1) { transform: rotate(-4deg); }
+.titulo span:nth-child(2) { transform: rotate(3deg) scale(0.8); }
+.titulo span:nth-child(3) { transform: rotate(-2deg); }
+
+.quadro {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 24px 12px 28px 12px / 12px 26px 12px 24px;
+  box-shadow: 8px 8px 0 #000;
+  padding: 22px;
+}
+
+.quadro.menu {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.balao {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: center;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 20px;
+}
+
+.balao::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  bottom: -17px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-right: 3px solid #000;
+  border-bottom: 3px solid #000;
+  transform: skewY(35deg) rotate(20deg);
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label,
+.rotulo {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1.1rem;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+}
+
+.niveis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.nivel {
+  padding: 10px 4px;
+  font: inherit;
+  font-size: 1.1rem;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.nivel small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.nivel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.nivel.selecionado {
+  color: #fff;
+  background: #000;
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.placar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.placar .item {
+  padding: 6px 2px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.placar .item:nth-child(odd) { transform: rotate(-2deg); }
+.placar .item:nth-child(even) { transform: rotate(2deg); }
+
+.placar span {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.placar strong {
+  font-size: 1.6rem;
+}
+
+.placar.compacto {
+  max-width: 620px;
+  margin: 0 auto 22px;
+}
+
+.botao {
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.botao:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.botao:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+}
+
+.botao.principal {
+  width: 100%;
+  font-size: 1.5rem;
+  color: #fff;
+  background: #000;
+}
+
+.botao.pequeno {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+.linha-botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.linha-botoes .botao {
+  flex: 1;
+}
+
+.botao-som {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  font-size: 1.3rem;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+
+.botao-som:hover {
+  transform: rotate(-12deg);
+}
+
+.botao-som.desligado {
+  background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ccc 5px, #ccc 8px);
+}
+
+.rodape {
+  max-width: 580px;
+  margin: 28px auto 0;
+  padding: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+  background: #fff;
+  border: 3px dashed #000;
+  border-radius: 14px;
+}
+
+.barra-topo {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 60px 18px 0;
+}
+
+.area-jogo {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+}
+
+.coluna-forca {
+  text-align: center;
+}
+
+#forca {
+  width: 100%;
+  max-width: 270px;
+}
+
+.fantasma {
+  fill: none;
+  stroke: #bbb;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+
+.parte {
+  fill: none;
+  stroke: #000;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+circle.parte {
+  fill: #fff;
+}
+
+.parte.mostrar {
+  opacity: 1;
+  animation: desenhar 0.5s ease-out forwards;
+}
+
+@keyframes desenhar {
+  to { stroke-dashoffset: 0; }
+}
+
+.rosto {
+  display: none;
+  fill: #000;
+  stroke: none;
+}
+
+.rosto.visivel {
+  display: block;
+  animation: surgir 0.4s 0.4s backwards;
+}
+
+.rosto .boca,
+.rosto .olhos-mortos {
+  fill: none;
+  stroke: #000;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rosto .olhos-mortos {
+  display: none;
+}
+
+.morto .olhos-vivos {
+  display: none;
+}
+
+.morto .olhos-mortos {
+  display: block;
+}
+
+.morto .boca {
+  d: path("M122 83 Q130 75 138 83");
+}
+
+.info-nivel {
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+.tentativas {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 1.25rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+}
+
+.tentativas.perigo {
+  color: #fff;
+  background: #000;
+  animation: pulsar 0.7s infinite;
+}
+
+@keyframes pulsar {
+  50% { transform: scale(1.1) rotate(-2deg); }
+}
+
+.coluna-jogo {
+  text-align: center;
+}
+
+.tema {
+  display: inline-block;
+  padding: 6px 22px;
+  font-size: 1.5rem;
+  color: #fff;
+  background: #000;
+  border-radius: 10px;
+  transform: rotate(-2deg);
+}
+
+.palavra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: 26px 0 14px;
+}
+
+.letra {
+  width: clamp(20px, 5.4vw, 46px);
+  height: clamp(34px, 8vw, 56px);
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  line-height: clamp(34px, 8vw, 56px);
+  border-bottom: 5px solid #000;
+}
+
+.letra.nova {
+  animation: pular 0.45s;
+}
+
+.letra.perdida {
+  color: #fff;
+  background: #000;
+  border-radius: 6px 6px 0 0;
+}
+
+@keyframes pular {
+  0% { transform: translateY(0) scale(0.4); }
+  50% { transform: translateY(-14px) scale(1.25); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes surgir {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.mensagem {
+  min-height: 30px;
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+
+.letras-erradas {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 8px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.tecla {
+  padding: 8px 0;
+  font: inherit;
+  font-size: 1.3rem;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.tecla:hover:not(:disabled) {
+  transform: translate(-2px, -2px) rotate(-3deg);
+  box-shadow: 5px 5px 0 #000;
+}
+
+.tecla:disabled {
+  cursor: not-allowed;
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.tecla.certa {
+  color: #fff;
+  background: #000;
+}
+
+.tecla.errada {
+  color: #666;
+  background: repeating-linear-gradient(45deg, #fff, #fff 4px, #bbb 4px, #bbb 6px);
+}
+
+.tremer {
+  animation: tremer 0.4s;
+}
+
+@keyframes tremer {
+  20% { transform: translateX(-9px) rotate(-1deg); }
+  40% { transform: translateX(9px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background-color: rgba(0, 0, 0, 0.7);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.6px, transparent 2.2px);
+  background-size: 14px 14px;
+}
+
+.modal.aberta {
+  display: flex;
+}
+
+.caixa {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 24px 12px 28px 12px / 12px 26px 12px 24px;
+  box-shadow: 8px 8px 0 #fff;
+  animation: surgir 0.3s;
+}
+
+.caixa h2 {
+  margin-bottom: 14px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.caixa ol {
+  margin: 0 0 20px 24px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.caixa.fim {
+  text-align: center;
+}
+
+.caixa.fim p {
+  font-size: 1.2rem;
+}
+
+.palavra-fim {
+  margin: 12px 0;
+  font-size: 2.4rem !important;
+  letter-spacing: 4px;
+}
+
+.pontos-fim {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 800px) {
+  .area-jogo {
+    grid-template-columns: 1fr;
+  }
+
+  #forca {
+    max-width: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .quadro {
+    padding: 14px;
+  }
+
+  .niveis {
+    grid-template-columns: 1fr;
+  }
+
+  .placar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .linha-botoes {
+    flex-direction: column;
+  }
+
+  .teclado {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .barra-topo {
+    margin-right: 54px;
+  }
+
+  .caixa ol {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .parte {
+    stroke-dashoffset: 0;
+  }
+}
